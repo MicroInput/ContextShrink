@@ -1,0 +1,4 @@
+click==8.4.1
+-e git+https://github.com/MicroInput/ContextShrink.git@1c3e11148e7d03827ae147ae7921984ef4c6a10e#egg=context_shrink
+tree-sitter==0.21.3
+tree-sitter-languages==1.10.2
