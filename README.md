@@ -37,7 +37,7 @@ Clone the repository and install it locally in editable mode:
 
 ```bash
 git clone https://github.com/MicroInput/ContextShrink.git
-cd context-shrink
+cd ContextShrink
 pip install --editable .
 ```
 
