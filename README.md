@@ -1,6 +1,6 @@
 # 📉 ContextShrink
 
-**The token-saving tool for your AI Coding Assistant.** 
+**A token-saving tool for your AI Coding Assistant.** 
 
 `ContextShrink` is a high-density, local CLI tool that parses, compresses, and structures entire repositories into hyper-compact context sheets. It strips away implementation boilerplate using Abstract Syntax Tree (AST) parsing, giving tools like **Cursor, Bolt.new, and Lovable** a clean architectural map without wasting expensive LLM context windows.
 
