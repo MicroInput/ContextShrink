@@ -12,7 +12,7 @@ AI coding assistants don't generate apps from thin air; they require codebase co
 1. **Token Waste:** Feeding raw implementations or full stylesheets into an LLM burns through thousands of expensive tokens.
 2. **Context Blindness:** Naive chunking algorithms break down when dealing with complex multi-file structures and dependency graphs.
 
-**ContextShrink solves this locally.** It processes your directory, strips out implementation details while preserving type definitions and signatures, and generates a unified `.llm-context.md` file you can instantly drag-and-drop into any AI chat panel.
+**ContextShrink solves this locally.** It processes your directory, strips out implementation details while preserving type definitions and signatures, and generates a unified `llm-context.md` file you can instantly drag-and-drop into any AI chat panel.
 
 ---
 
@@ -49,7 +49,7 @@ Navigate to **any** target application or project directory in your terminal and
 shrink .
 ```
 
-This commands scans the directory, processes the files, and outputs a highly optimized `.llm-context.md` file in the root folder. Simply drag this file straight into **Cursor, Bolt, or Lovable** to provide a flawless context injection.
+This commands scans the directory, processes the files, and outputs a highly optimized `llm-context.md` file in the root folder. Simply drag this file straight into **Cursor, Bolt, or Lovable** to provide a flawless context injection.
 
 ---
 

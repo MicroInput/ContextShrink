@@ -16,7 +16,7 @@ class GitIgnoreChecker:
         self.rules = [
             ".git/", "node_modules/", "__pycache__/", "*.pyc", 
             ".DS_Store", ".env", "venv/", ".venv/", "dist/", "build/",
-            "*.png", "*.jpg", "*.jpeg", "*.gif", "*.ico", "*.pdf", ".llm-context.md"
+            "*.png", "*.jpg", "*.jpeg", "*.gif", "*.ico", "*.pdf", "llm-context.md"
         ]
         self._load_gitignore()
 
@@ -236,7 +236,7 @@ def shrink(target_dir: Path):
                 total_raw_characters += raw_chars
                 total_compressed_characters += len(content)
             
-    output_file = target_dir / ".llm-context.md"
+    output_file = target_dir / "llm-context.md"
     with open(output_file, "w", encoding="utf-8") as f:
         f.write("\n".join(final_output))
 
