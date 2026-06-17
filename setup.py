@@ -2,12 +2,12 @@ from setuptools import setup
 
 setup(
     name="context-shrink",
-    version="0.1.0",
+    version="0.1.1",  # 💡 Bumped version to patch this bug
     py_modules=["cli"],
     install_requires=[
         "click",
         "tree-sitter==0.21.3",
-        "tree-sitter-languages"
+        "tree-sitter-language-pack"  # 🔥 Updated package dependency for Python 3.13+ support
     ],
     entry_points={
         "console_scripts": [
