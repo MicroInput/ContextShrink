@@ -3,7 +3,7 @@ import fnmatch
 import warnings
 from pathlib import Path
 from tree_sitter import Parser
-from tree_sitter_languages import get_parser
+from tree_sitter_language_pack import get_parser  # 🔥 Modern Python 3.13+ import anchor
 
 warnings.filterwarnings("ignore", category=FutureWarning, module="tree_sitter")
 
