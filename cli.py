@@ -94,8 +94,6 @@ class GitIgnoreChecker:
 # ==========================================
 # 🧠 SYNTAX COMPRESSION & FALLBACK ENGINE
 # ==========================================
-
-    
 def read_raw_fallback(file_path: Path) -> tuple[str, int]:
     try:
         # Ignore media/binary extensions cleanly
