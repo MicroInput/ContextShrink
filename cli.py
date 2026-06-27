@@ -56,40 +56,64 @@ class GitIgnoreChecker:
                 return True
         return False
 
+
     def list_valid_files(self) -> list[Path]:
         valid_files = []
+        
+        # Hardcoded global framework blacklists to ensure zero-leak protection
+        global_blacklist = {
+            ".git", "node_modules", ".next", ".turbo", "__pycache__", 
+            "venv", ".venv", "dist", "build", ".DS_Store"
+        }
+
         def walk(current_dir: Path):
-            if self.should_ignore(current_dir) and current_dir != self.repo_root:
+            # 🔥 CRITICAL EXCLUSION: Halt walk immediately if folder matches blacklists or gitignore
+            if current_dir.name in global_blacklist or (self.should_ignore(current_dir) and current_dir != self.repo_root):
                 return
-            for item in sorted(list(current_dir.iterdir()), key=lambda x: (not x.is_dir(), x.name.lower())):
-                if self.should_ignore(item):
-                    continue
-                if item.is_dir():
-                    walk(item)
-                elif item.is_file():
-                    valid_files.append(item)
+                
+            try:
+                for item in sorted(list(current_dir.iterdir()), key=lambda x: (not x.is_dir(), x.name.lower())):
+                    # Double-check specific files or items
+                    if item.name in global_blacklist or self.should_ignore(item):
+                        continue
+                        
+                    if item.is_dir():
+                        walk(item) # Safe to keep walking clean project code folders
+                    elif item.is_file():
+                        # Explicitly drop heavy structural lockfiles (never useful for LLM mapping)
+                        if item.name in ["package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb"]:
+                            continue
+                        valid_files.append(item)
+            except PermissionError:
+                pass # Gracefully sidestep protected operating system folders
+
         walk(self.repo_root)
         return valid_files
+
 
 # ==========================================
 # 🧠 SYNTAX COMPRESSION & FALLBACK ENGINE
 # ==========================================
-def read_raw_fallback(file_path: Path, max_lines: int = 150) -> tuple[str, int]:
-    """Returns a tuple of (content_string, raw_character_count)."""
+
+    
+def read_raw_fallback(file_path: Path) -> tuple[str, int]:
     try:
+        # Ignore media/binary extensions cleanly
+        ignored_extensions = {'.png', '.jpg', '.jpeg', '.gif', '.ico', '.pdf', '.woff', '.woff2', '.eot', '.ttf', '.mp4'}
+        if file_path.suffix.lower() in ignored_extensions:
+            return "... [Binary asset excluded from context mapping]", 0
+
+        # Read the absolute full file content without any artificial boundary ceilings
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
-            lines = f.readlines()
-        
-        raw_char_count = sum(len(line) for line in lines)
-        
-        if len(lines) > max_lines:
-            truncated = lines[:max_lines]
-            content = "".join(truncated) + f"\n... [Truncated! {len(lines) - max_lines} lines hidden to save tokens]"
-            return content, raw_char_count
+            content = f.read()
             
-        return "".join(lines), raw_char_count
+        raw_char_count = len(content)
+        return content, raw_char_count
+        
     except Exception as e:
-        return f"... [Error reading text file: {str(e)}]", 0
+        return f"... [Error compiling file structure: {str(e)}]", 0
+
+
 
 def compress_code(file_path: Path, language_name: str) -> tuple[str, int]:
     """Compresses source code and returns (compressed_content, raw_character_count)."""
